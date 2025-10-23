@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title & icon -->
+    <title>BBC News</title>
+    <link rel="shortcut icon" href="./assets/logo.svg" type="image/x-icon">
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Serif+Bengali:wght@100..900&display=swap" rel="stylesheet">
+     <!-- tailwind & daisy ui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- custom css -->
+     <style>
+        *{
+            font-family: "Noto Serif Bengali", serif;
+        }
+        .active {
+            border-bottom: 3px solid rgb(214, 39, 39);
+        }
+     </style>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-red-500">
+        <nav>
+            <div class="py-4 px-3 max-w-7xl mx-auto">
+                <img class="invert" src="./assets/logo.svg" alt="">
+            </div>
+        </nav>
+    </header>
+    <!-- categories section -->
+     <section class="border-b border-gray-200 bg-white">
+        <div class="max-w-7xl mx-auto px-3">
+            <ul class="flex items-center flex-wrap gap-4" id="category-container">
+                <!-- category -->
+            </ul>
+        </div>
+     </section>
+
+     <!-- news card -->
+      <section class="w-10/12 px-2 mt-8 mx-auto grid grid-cols-12 gap-3">
+        <section class="col-span-12 md:col-span-9">
+            <div id="card-container" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            
+            </div>
+        </section>
+        <aside class="bg-slate-300 col-span-12 md:col-span-3">
+            <h3>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium reprehenderit veniam, dicta magni ad alias dolore aut consequatur eligendi aperiam quae officiis cumque pariatur, error temporibus ea repellendus rerum minima.</h3>
+        </aside>
+      </section>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
