@@ -5,6 +5,7 @@ const categoryLoade =  () => {
   .then(data => {
     categoryDisply(data.categories)
     data.categories.forEach(element => {
+        console.log(element.id)
         if (element.id === "main") {
             document.getElementById(`btn-${element.id}`).classList.add("active")
         }
@@ -16,75 +17,26 @@ const categoryLoade =  () => {
     fetch(url)
     .then(res => res.json())
     .then(d => {
-    console.log(d.articles)
+    // (d.articles.categoryId)
     displyShowNews(d.articles)
 });
+
 // btn & news
-const activea = (id) => {
-    //  categories news
-    // const url = `https://news-api-fs.vercel.app/api/categories/${id}`
-    // fetch(url)
-    // .then(res => res.json())
-    // .then(d => {
-    //     // console.log(d.articles)
-    //     displyShowNews(d.articles)
-    // })
-    // active btn styles
+const activea = id => {
      const btns = document.querySelectorAll(".btns")
      btns.forEach(btn => {
         btn.classList.remove("active")
      });
      document.getElementById(`btn-${id}`).classList.add("active");
+    //  news carecter
+    const url = `https://news-api-fs.vercel.app/api/categories/${id}`
+     fetch(url)
+     .then(res => res.json())
+     .then(data => {
+        console.log(data)
+     })
 }
-// {
-//     "id": "c93x4l35yk2o",
-//     "title": "কিশোরগঞ্জে বিএনপি নেতার আওয়ামী লীগে যোগদান, কী বলছেন তিনি",
-//     "link": "https://www.bbc.com/bengali/articles/c93x4l35yk2o",
-//     "description": "জুলাই গণ-অভ্যুত্থানে ক্ষমতাচ্যুত আওয়ামী লীগের রাজনৈতিক কার্যক্রম এখন নিষিদ্ধ রয়েছে। দলটি আগের যে কোনো সময়ের চেয়ে বেশি সংকটে রয়েছে। এমন প্রেক্ষাপটে বিএনপি নেতার আওয়ামী লীগে যোগদান নিয়ে নানা আলোচনা চলছে।",
-//     "time": "৪ ঘন্টা আগে",
-//     "image": {
-//         "alt": "কিশোরগঞ্জ বিএনপির সাবেক নেতা অ্যাডভোকেট ফয়জুল করিম মুবিন",
-//         "srcset": [
-//             {
-//                 "resolution": "base",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "85w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/85/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "120w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/120/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "170w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/170/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "232w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/232/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "325w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/325/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "450w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/450/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "660w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/660/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             },
-//             {
-//                 "resolution": "800w",
-//                 "url": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/4def/live/ef0afae0-b028-11f0-a375-75de819286d1.jpg.webp"
-//             }
-//         ]
-//     },
-//     "scrapedAt": "2025-10-23T21:19:45.613Z"
-// }
+
 // disply show news
 const displyShowNews = newses => {
     const container = document.getElementById("card-container")
@@ -92,8 +44,8 @@ const displyShowNews = newses => {
     newses.forEach(news => {
     const div = document.createElement("div");
     div.innerHTML = `
-    <div class="bg-slate-200 rounded-xl shadow-xl p-3 space-y-2 h-full">
-        <img class="rounded-t-xl w-full h-44" src="${news.image.srcset[0].url}" alt="">
+    <div class="bg-white hover:bg-gray-100 rounded-xl shadow-xl p-3 space-y-2 h-full">
+        <img class="rounded-t-xl w-full h-44 object-cover" src="${news.image.srcset[0].url}" alt="">
         <h2 class="text-xl font-semibold">${news.title}</h2>
         <p class="font-normal text-gray-700">${news.description ? news.description : 'কিছুই খুজে পাওয়া যায়নি'}</p>
     </div>
@@ -110,7 +62,5 @@ const categoryDisply = categories => {
         `
     });
 }
-// const mama = () => {
-//     console.log("mama")
-// }
+
 categoryLoade()
